@@ -161,8 +161,10 @@ def import_from_ics(file_name):
                 event["sum"] = line.split(":", 1)[1]
             if line.startswith("DESCRIPTION:"):
                 event["des"] = line.split(":", 1)[1].replace("\\n", "\n")
+            if line.startswith("LOCATION:"):
+                event["loc"] = line.split(":", 1)[1]
             if line == "END:VEVENT":
-                create_event(event["sum"], event["start"], event["end"], event["des"])
+                create_event(event["sum"], event["start"], event["end"], event["des"], event["loc"])
             print(event)
 
 
