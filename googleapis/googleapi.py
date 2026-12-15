@@ -16,10 +16,24 @@ SCOPES = [
     'https://www.googleapis.com/auth/calendar'
 ]
 
+HEALTH_SCOPES = [
+    'https://www.googleapis.com/auth/googlehealth.nutrition.readonly',
+    'https://www.googleapis.com/auth/googlehealth.nutrition.writeonly',
+]
+
 
 def get_service(b, v="v3", get_creds=False, user=""):
-    token_path = os.path.join(os.path.expanduser("~"), '.config', 'tmq', 'googleapis', 'creds', user + 'token.pickle')
-    creds_path = os.path.join(os.path.expanduser("~"), '.config', 'tmq', 'googleapis', 'creds', user + 'creds_new.json')
+    config_dir = os.path.expanduser("~/.config/tmq/googleapis/creds")
+
+    if b == 'health':
+        scopes = HEALTH_SCOPES
+        token_name = 'health_token.pickle'
+    else:
+        scopes = SCOPES
+        token_name = 'token.pickle'
+
+    token_path = os.path.join(config_dir, user + token_name)
+    creds_path = os.path.join(config_dir, user + 'creds_new.json')
 
     if not os.path.exists(creds_path):
         return None
@@ -37,7 +51,7 @@ def get_service(b, v="v3", get_creds=False, user=""):
             creds.refresh(Request())
         else:
             flow = InstalledAppFlow.from_client_secrets_file(
-                creds_path, SCOPES)
+                creds_path, scopes)
             creds = flow.run_local_server(port=0)
         # Save the credentials for the next run
         with open(token_path, 'wb') as token:
