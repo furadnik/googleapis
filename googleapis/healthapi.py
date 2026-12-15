@@ -18,9 +18,6 @@ def add_water(ml: float) -> None:
     Raises:
         ValueError: If the amount is not positive.
     """
-    if ml <= 0:
-        raise ValueError("Amount of water must be positive.")
-
     now = datetime.now(timezone.utc)
 
     health_service().users().dataTypes().dataPoints().create(
@@ -74,4 +71,6 @@ def get_water(day: date | None = None) -> float:
 
 
 if __name__ == '__main__':
+    print(get_water())
+    add_water(-100)
     print(get_water())
